@@ -1,0 +1,16 @@
+name: 'v6onlyvlm_A_ss'
+num_interframes: 0
+num_cams: 49
+num_total_frames: ${eval:'${dataset.standardization.num_interframes} * (${dataset.standardization.num_cams} - 1) + ${dataset.standardization.num_cams} '}
+
+# prepare_et_d200.py --stage stats (/data1/cympyc1785/data/DynPose-LBM/et_dynpose_v6only_vlm_val500_A_ss train 54606 샘플, E.T. 좌표 char0 원점 · y-up · translation·char ÷S_scene (avg_scale_context_first_cam))
+norm_mean: [1.1694651e-05, 0.00038721438, -0.00027227692]
+norm_std: [0.0067505213, 0.0046129926, 0.0069002311]
+
+shift_mean: [0.001042303, -0.0074024327, 0.65630321]
+shift_std: [0.228101, 0.12160189, 0.40519371]
+
+norm_mean_h: [-1.3266001e-05, 6.606877e-07, 8.5440552e-05]
+norm_std_h: [0.0073836208, 0.0048329076, 0.0097769387]
+
+velocity: true

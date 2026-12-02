@@ -1,0 +1,16 @@
+name: 'v6onlyvlm_Bbox'
+num_interframes: 0
+num_cams: 49
+num_total_frames: ${eval:'${dataset.standardization.num_interframes} * (${dataset.standardization.num_cams} - 1) + ${dataset.standardization.num_cams} '}
+
+# prepare_et_d200.py --stage stats (Dataset-v1 s91 train 54606 샘플, E.T. 좌표 char0 원점 · y-up)
+norm_mean: [-0.00042838018, 0.0033559906, -0.002228443]
+norm_std: [0.04560671, 0.031024361, 0.046764752]
+
+shift_mean: [-0.00054408381, -0.030020304, 2.6218819]
+shift_std: [1.0473397, 0.55140704, 3.099397]
+
+norm_mean_h: [-0.00027959669, 0.00025912057, -0.00010689405, 6.0395738e-05, 0.037550207, 0.001360079, -0.014285931, 0.00011442063, 0.25492597, 0.094932891, -2.5502708e-05, 0.035486061]
+norm_std_h: [0.050874818, 0.021344513, 0.071831092, 0.47940591, 0.17458585, 0.026227728, 0.075500645, 0.038272716, 0.34231329, 0.48515472, 0.19687015, 0.065955915]
+
+velocity: true

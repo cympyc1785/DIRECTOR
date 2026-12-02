@@ -75,7 +75,7 @@ def draw_trajectories(
     ax_traj.set_zlim(min_z, max_z)
 
     for k, (name, traj) in enumerate(trajectories.items()):
-        color = next(ax_traj._get_lines.prop_cycler)["color"]
+        color = ax_traj._get_lines.get_next_color()  # [LatentCamVid R268] matplotlib 3.8+ 에서 prop_cycler 제거됨
         plot.traj_xyz(axarr_xyz, traj, color=color, label=name, alpha=0.5)
         if name != "human_sample":
             plot.traj_rpy(axarr_rpy, traj, color=color, label=name, alpha=0.5)
@@ -223,7 +223,7 @@ def draw_traj(
             ax_traj, trajectory, range(num_poses), plot_mode, 0, num_poses
         )
     else:
-        color = next(ax_traj._get_lines.prop_cycler)["color"]
+        color = ax_traj._get_lines.get_next_color()  # [LatentCamVid R268] matplotlib 3.8+ 에서 prop_cycler 제거됨
         plot.traj(ax_traj, plot_mode, trajectory, color=color, alpha=0.5)
     plot.draw_coordinate_axes(ax_traj, trajectory, plot_mode, marker_scale=marker_scale)
     plot_collection.add_figure(f"axes_{axes}", fig_traj)

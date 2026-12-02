@@ -1,0 +1,16 @@
+name: 'v5fallv2'
+num_interframes: 0
+num_cams: 49
+num_total_frames: ${eval:'${dataset.standardization.num_interframes} * (${dataset.standardization.num_cams} - 1) + ${dataset.standardization.num_cams} '}
+
+# prepare_et_d200.py --stage stats (Dataset-v1 s91 train 54949 샘플, E.T. 좌표 char0 원점 · y-up)
+norm_mean: [-0.00035977729, 0.003720766, -0.0019890416]
+norm_std: [0.051649731, 0.033591435, 0.054214055]
+
+shift_mean: [-0.0024795449, -0.17065688, 3.7929565]
+shift_std: [1.9370928, 1.1261721, 5.8738801]
+
+norm_mean_h: [-0.00019644052, 0.00039991699, -0.0014101282]
+norm_std_h: [0.10748331, 0.04115532, 0.16154718]
+
+velocity: true

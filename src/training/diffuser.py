@@ -113,7 +113,10 @@ class Diffuser(L.LightningModule):
         if self.trainer.ckpt_path is not None and isinstance(
             self.optimizers().optimizer, torch.optim.AdamW
         ):
-            self.optimizers().param_groups[0]["capturable"] = True
+            # [LatentCamVid R268b] 원래는 capturable=True 로 바꿨는데, 새 torch 는 ckpt 의 AdamW `state["step"]` 을
+            # CPU 에 두므로 "state_steps must be on supported devices" 로 죽고, step 을 GPU 로 옮기면 학습이 1 it/s 로
+            # 10 배 느려졌다. capturable 을 건드리지 않는다 (step 은 CPU 그대로 = 처음 학습과 같은 경로).
+            pass
         # ----------------------------------------------------------------------------- #
 
     def configure_optimizers(self):
@@ -349,18 +352,22 @@ class Diffuser(L.LightningModule):
         else:
             modality = (None, [])
 
-        plots = self.draw_plots(
-            gen_matrices=self.val_plot_samples["gen_traj"].cpu(),
-            ref_matrices=self.val_plot_samples["ref_traj"].cpu(),
-            masks=self.val_plot_samples["mask"].cpu(),
-            modality=modality,
-        )
-        for plot_name, raw_plot in plots[0].figures.items():
-            raw_plot.canvas.draw_idle()
-            plot_data = np.frombuffer(raw_plot.canvas.tostring_rgb(), dtype=np.uint8)
-            plot_data = plot_data.reshape(
-                raw_plot.canvas.get_width_height()[::-1] + (3,)
+        # [LatentCamVid R268] 그림은 wandb 미리보기일 뿐이다. GenDoP env 의 numpy 2 / matplotlib 3.10 에서 evo·tostring_rgb 가
+        # 깨져 학습 전체가 죽었다 (epoch 5 val) → 그림만 건너뛰고 학습·지표는 계속.
+        try:
+            plots = self.draw_plots(
+                gen_matrices=self.val_plot_samples["gen_traj"].cpu(),
+                ref_matrices=self.val_plot_samples["ref_traj"].cpu(),
+                masks=self.val_plot_samples["mask"].cpu(),
+                modality=modality,
             )
+        except Exception as e:
+            print(f"[R268] val plot skipped: {type(e).__name__}: {e}", flush=True)
+            plt.close("all")
+            return
+        for plot_name, raw_plot in plots[0].figures.items():
+            raw_plot.canvas.draw()
+            plot_data = np.asarray(raw_plot.canvas.buffer_rgba())[..., :3].copy()
             plt.close(raw_plot)
             log_args = dict(
                 key=f"val/plots/{plot_name}",

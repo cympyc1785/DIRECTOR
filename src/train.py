@@ -31,6 +31,10 @@ def main(config: DictConfig) -> Optional[float]:
             save_dir=config.log_dir,
         )
         logger._wandb_init.update({"config": dict_config})
+    elif config.get("csv_log_dir"):
+        # [LatentCamVid R268] wandb 를 끈 smoke 에서도 train/loss 를 보려고 CSV 로 남긴다 (+csv_log_dir=<dir>). 없으면 예전 그대로.
+        from lightning.pytorch.loggers import CSVLogger
+        logger = CSVLogger(save_dir=config.csv_log_dir, name="smoke")
     else:
         logger = None
 

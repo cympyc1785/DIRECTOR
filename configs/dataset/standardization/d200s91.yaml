@@ -1,0 +1,16 @@
+name: 'd200s91'
+num_interframes: 0
+num_cams: 49
+num_total_frames: ${eval:'${dataset.standardization.num_interframes} * (${dataset.standardization.num_cams} - 1) + ${dataset.standardization.num_cams} '}
+
+# prepare_et_d200.py --stage stats (Dataset-v1 s91 train 46277 샘플, E.T. 좌표 char0 원점 · y-up)
+norm_mean: [0.00014913206, 0.0047731069, 0.0093027405]
+norm_std: [0.065917246, 0.032871983, 0.070974765]
+
+shift_mean: [0.0057570812, -0.033531014, 2.4065371]
+shift_std: [1.1623414, 0.71486724, 4.2740578]
+
+norm_mean_h: [-0.00039444206, 0.00013318197, 0.0016596859]
+norm_std_h: [0.11844309, 0.035838649, 0.14137763]
+
+velocity: true
